@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kincses Benjamin, weboldal készítés budapesti vállalkozásoknak</title>
+<meta name="description" content="Weboldal készítés budapesti kisvállalkozásoknak. Kétnyelvű oldal, saját .hu domain, fix ár: 200 000 Ft. Kincses Benjamin, Budapest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10; --bg2:#101318; --card:#14181f; --line:#232a35;
+    --text:#eef1f5; --muted:#9aa6b4; --gold:#e3a924; --gold2:#f5c451;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;font-weight:700}
+  a{color:var(--gold2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(11,13,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+  .brand{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--text);text-decoration:none}
+  .brand span{color:var(--gold)}
+  .navlinks{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+  .navlinks a:hover{color:var(--text)}
+  .langbtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+  .langbtn:hover{border-color:var(--gold)}
+  .hero{padding:88px 0 72px;background:radial-gradient(900px 420px at 85% -10%,rgba(227,169,36,.14),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);max-width:16ch}
+  .hero p.lead{color:var(--muted);font-size:clamp(1.05rem,2vw,1.3rem);max-width:56ch;margin:24px 0 34px}
+  .hero p.lead strong{color:var(--text)}
+  .cta{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px;font-size:1rem}
+  .cta:hover{background:var(--gold2)}
+  .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:10px}
+  .cta.ghost:hover{border-color:var(--gold)}
+  section{padding:72px 0}
+  .sec-head{margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+  .sec-head p{color:var(--muted);margin-top:10px;max-width:60ch}
+  .showcase{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+  .badge{display:inline-block;background:rgba(227,169,36,.14);color:var(--gold2);border:1px solid rgba(227,169,36,.4);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .showcase h3{font-size:1.7rem;margin-bottom:12px}
+  .showcase p{color:var(--muted);margin-bottom:14px}
+  .feat{list-style:none;margin:18px 0 24px}
+  .feat li{padding:7px 0 7px 28px;position:relative;color:var(--text)}
+  .feat li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:8px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg)}
+  .mock{border:1px solid var(--line);border-radius:12px;background:#0d1015;padding:22px}
+  .mock .bar{display:flex;gap:6px;margin-bottom:16px}
+  .mock .bar i{width:10px;height:10px;border-radius:50%;background:#2a323e;display:block}
+  .mock .bar i:first-child{background:var(--gold)}
+  .mock h4{font-family:'Fraunces',serif;font-size:1.25rem;margin-bottom:6px}
+  .mock p{font-size:.9rem;color:var(--muted)}
+  .mock .stars{color:var(--gold);letter-spacing:2px;margin:10px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card h3{font-size:1.2rem;margin-bottom:10px;font-family:'Inter',sans-serif;font-weight:700}
+  .card p{color:var(--muted);font-size:.96rem}
+  .price{background:linear-gradient(180deg,#171b23,#12151b);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .price.featured{border-color:var(--gold)}
+  .price .amount{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;margin:8px 0 4px}
+  .price .per{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .price ul{list-style:none}
+  .price li{padding:6px 0;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+  .price li:first-child{border-top:none}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 18px}
+  .stat .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold2);font-weight:700}
+  .stat p{color:var(--muted);font-size:.92rem;margin-top:6px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .step{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2)}
+  .step .n{font-family:'Fraunces',serif;color:var(--gold);font-size:1.6rem;font-weight:700}
+  .step h3{font-family:'Inter',sans-serif;font-size:1.05rem;margin:8px 0 6px}
+  .step p{color:var(--muted);font-size:.94rem}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:44px;text-align:center}
+  .contact h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 26px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media(max-width:760px){.showcase{grid-template-columns:1fr}.cta.ghost{margin-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Kincses <span>Benjamin</span></a>
+    <nav class="navlinks">
+      <a href="#munka" data-hu="Munkáim" data-en="Work">Munkáim</a>
+      <a href="#szolgaltatasok" data-hu="Szolgáltatások" data-en="Services">Szolgáltatások</a>
+      <a href="#arak" data-hu="Árak" data-en="Pricing">Árak</a>
+      <a href="#kapcsolat" data-hu="Kapcsolat" data-en="Contact">Kapcsolat</a>
+      <button class="langbtn" id="langToggle" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker" data-hu="Weboldal készítés, Budapest" data-en="Website design, Budapest">Weboldal készítés, Budapest</p>
+    <h1 data-hu="Weboldal budapesti vállalkozásoknak, fix áron." data-en="Websites for Budapest businesses, at a fixed price.">Weboldal budapesti vállalkozásoknak, fix áron.</h1>
+    <p class="lead" data-hu="A jó Google értékelései már megvannak. Saját weboldal nélkül viszont a keresők nagy része a konkurenciánál köt ki. Készítek egy gyors, kétnyelvű oldalt, amely a véleményeiből ügyfeleket csinál." data-en="Your good Google reviews are already there. Without your own website, most people searching still end up with a competitor. I build a fast, bilingual site that turns your reviews into customers.">A jó Google értékelései már megvannak. Saját weboldal nélkül viszont a keresők nagy része a konkurenciánál köt ki. Készítek egy gyors, kétnyelvű oldalt, amely <strong>a véleményeiből ügyfeleket csinál</strong>.</p>
+    <a class="cta" href="mailto:kincses.benjamin2007@gmail.com?subject=Weboldal%20%C3%A9rdekl%C5%91d%C3%A9s" data-hu="Kérek ajánlatot" data-en="Request a quote">Kérek ajánlatot</a>
+    <a class="cta ghost" href="#munka" data-hu="Megnézem a munkáimat" data-en="See my work">Megnézem a munkáimat</a>
+  </div>
+</div>
+
+<section id="munka">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-hu="Kiemelt munkám" data-en="Featured work">Kiemelt munkám</h2>
+      <p data-hu="Egy teljes, élesben megtekinthető mintaoldal, amelyet egy budapesti órásműhely számára készítettem el, elejétől a végéig." data-en="A complete sample site you can open and try, built end to end for a Budapest watchmaker.">Egy teljes, élesben megtekinthető mintaoldal, amelyet egy budapesti órásműhely számára készítettem el, elejétől a végéig.</p>
+    </div>
+    <div class="showcase">
+      <div>
+        <span class="badge" data-hu="Minta munkám" data-en="Sample work">Minta munkám</span>
+        <h3>Diószeghy Órásműhely</h3>
+        <p data-hu="Kész weboldal egy budapesti órásműhely részére. Olyan, amilyet az Ön vállalkozása is kap: szolgáltatások, valódi Google vélemények, árajánlatkérő űrlap, nyitvatartás és elérhetőség egy helyen." data-en="A finished website for a Budapest watchmaker, the same kind your business would get: services, real Google reviews, a quote request form, opening hours and contact details in one place.">Kész weboldal egy budapesti órásműhely részére. Olyan, amilyet az Ön vállalkozása is kap: szolgáltatások, valódi Google vélemények, árajánlatkérő űrlap, nyitvatartás és elérhetőség egy helyen.</p>
+        <ul class="feat">
+          <li data-hu="Kétnyelvű tartalom, magyar és angol" data-en="Bilingual content, Hungarian and English">Kétnyelvű tartalom, magyar és angol</li>
+          <li data-hu="Szolgáltatások és árak áttekinthetően" data-en="Services and prices, clearly presented">Szolgáltatások és árak áttekinthetően</li>
+          <li data-hu="Google vélemények beépítve" data-en="Google reviews built in">Google vélemények beépítve</li>
+          <li data-hu="Árajánlatkérő űrlap és mobilbarát felület" data-en="Quote request form and a mobile friendly layout">Árajánlatkérő űrlap és mobilbarát felület</li>
+        </ul>
+        <a class="cta" href="https://benjaminkincses.github.io/dioszeghy-orasmuhely/" target="_blank" rel="noopener" data-hu="Megnyitom az élő oldalt" data-en="Open the live site">Megnyitom az élő oldalt</a>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <h4>Diószeghy Órásműhely</h4>
+        <p data-hu="Órajavítás és szerviz Budapesten, évtizedes tapasztalattal." data-en="Watch repair and servicing in Budapest, with decades of experience.">Órajavítás és szerviz Budapesten, évtizedes tapasztalattal.</p>
+        <p class="stars">★★★★★</p>
+        <p data-hu="Valódi vélemények a Google felületéről, árajánlatkérés egy kattintással." data-en="Real reviews from Google, quote requests in one click.">Valódi vélemények a Google felületéről, árajánlatkérés egy kattintással.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="szolgaltatasok" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-hu="Szolgáltatások" data-en="Services">Szolgáltatások</h2>
+      <p data-hu="Amit a helyi vállalkozásoknak kínálok, és amiben fejlesztőként dolgozom nap mint nap." data-en="What I offer local businesses, and the development work I do every day.">Amit a helyi vállalkozásoknak kínálok, és amiben fejlesztőként dolgozom nap mint nap.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3 data-hu="Weboldal csomag" data-en="Website package">Weboldal csomag</h3>
+        <p data-hu="Kész, kétnyelvű weboldal saját .hu domainnel, beállított tárhellyel. Szolgáltatások, vélemények, árajánlatkérő űrlap, minden egy csomagban." data-en="A finished bilingual website with your own .hu domain and hosting set up. Services, reviews and a quote form, all in one package.">Kész, kétnyelvű weboldal saját .hu domainnel, beállított tárhellyel. Szolgáltatások, vélemények, árajánlatkérő űrlap, minden egy csomagban.</p>
+      </div>
+      <div class="card">
+        <h3 data-hu="Üzemeltetés" data-en="Care plan">Üzemeltetés</h3>
+        <p data-hu="Domain megújítás, tárhely, hibajavítás és kisebb módosítások. Ön a vállalkozásával foglalkozik, az oldal működik magától." data-en="Domain renewal, hosting, fixes and small updates. You run your business, the site runs itself.">Domain megújítás, tárhely, hibajavítás és kisebb módosítások. Ön a vállalkozásával foglalkozik, az oldal működik magától.</p>
+      </div>
+      <div class="card">
+        <h3 data-hu="Biztonsági audit" data-en="Security audit">Biztonsági audit</h3>
+        <p data-hu="Weboldalak és alkalmazások biztonsági átvizsgálása, a talált hibák érthető leírásával és javítási javaslatokkal. Biztonsági kutatóként ez a fő szakterületem." data-en="Security review of websites and applications, with findings explained in plain language and concrete fixes. Security research is my main field.">Weboldalak és alkalmazások biztonsági átvizsgálása, a talált hibák érthető leírásával és javítási javaslatokkal. Biztonsági kutatóként ez a fő szakterületem.</p>
+      </div>
+      <div class="card">
+        <h3 data-hu="Egyedi fejlesztés" data-en="Custom development">Egyedi fejlesztés</h3>
+        <p data-hu="Egyedi webes eszközök, automatizálás és integrációk. Ha egy kész megoldás nem elég, megépítem azt, amire szüksége van." data-en="Custom web tools, automation and integrations. When an off the shelf product is not enough, I build what you need.">Egyedi webes eszközök, automatizálás és integrációk. Ha egy kész megoldás nem elég, megépítem azt, amire szüksége van.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arak">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-hu="Árak, meglepetések nélkül" data-en="Pricing, no surprises">Árak, meglepetések nélkül</h2>
+      <p data-hu="Fix árak előre. Fizetés két részletben: a fele megállapodáskor, a fele amikor az oldal a saját domainjén él." data-en="Fixed prices up front. Payment in two parts: half on agreement, half when the site is live on your own domain.">Fix árak előre. Fizetés két részletben: a fele megállapodáskor, a fele amikor az oldal a saját domainjén él.</p>
+    </div>
+    <div class="grid">
+      <div class="price featured">
+        <h3 data-hu="Weboldal csomag" data-en="Website package">Weboldal csomag</h3>
+        <p class="amount">200 000 Ft</p>
+        <p class="per" data-hu="egyszeri díj, 100 000 + 100 000 Ft ütemezésben" data-en="one time fee, split 100 000 + 100 000 Ft">egyszeri díj, 100 000 + 100 000 Ft ütemezésben</p>
+        <ul>
+          <li data-hu="Kétnyelvű weboldal (magyar és angol)" data-en="Bilingual website (Hungarian and English)">Kétnyelvű weboldal (magyar és angol)</li>
+          <li data-hu="Saját .hu domain az Ön nevére regisztrálva" data-en="Your own .hu domain, registered in your name">Saját .hu domain az Ön nevére regisztrálva</li>
+          <li data-hu="Tárhely beállítás és élesítés" data-en="Hosting setup and go live">Tárhely beállítás és élesítés</li>
+          <li data-hu="Szolgáltatások, vélemények, árajánlatkérő űrlap" data-en="Services, reviews and a quote request form">Szolgáltatások, vélemények, árajánlatkérő űrlap</li>
+          <li data-hu="Első évben kisebb módosítások és hibajavítás benne van" data-en="Small updates and fixes included in the first year">Első évben kisebb módosítások és hibajavítás benne van</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3 data-hu="Üzemeltetés" data-en="Care plan">Üzemeltetés</h3>
+        <p class="amount">25 000 Ft<span style="font-size:1rem;color:var(--muted)"> /év</span></p>
+        <p class="per" data-hu="az első év után, évente előre" data-en="after the first year, billed yearly">az első év után, évente előre</p>
+        <ul>
+          <li data-hu="Domain megújítás és tárhely" data-en="Domain renewal and hosting">Domain megújítás és tárhely</li>
+          <li data-hu="Hibajavítás" data-en="Bug fixes">Hibajavítás</li>
+          <li data-hu="Kisebb tartalmi módosítások" data-en="Small content updates">Kisebb tartalmi módosítások</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3 data-hu="Audit és egyedi fejlesztés" data-en="Audit and custom work">Audit és egyedi fejlesztés</h3>
+        <p class="amount" data-hu="Egyedi ár" data-en="Custom quote">Egyedi ár</p>
+        <p class="per" data-hu="az igények felmérése után, írásban" data-en="after a short assessment, in writing">az igények felmérése után, írásban</p>
+        <ul>
+          <li data-hu="Biztonsági audit weboldalra vagy alkalmazásra" data-en="Security audit for a website or application">Biztonsági audit weboldalra vagy alkalmazásra</li>
+          <li data-hu="Egyedi webes fejlesztés" data-en="Custom web development">Egyedi webes fejlesztés</li>
+          <li data-hu="Automatizálás és integrációk" data-en="Automation and integrations">Automatizálás és integrációk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <p class="num">61</p>
+        <p data-hu="elfogadott és beolvasztott hozzájárulásom nyílt forráskódú projektekben" data-en="merged pull requests into public open source projects">elfogadott és beolvasztott hozzájárulásom nyílt forráskódú projektekben</p>
+      </div>
+      <div class="stat">
+        <p class="num">2</p>
+        <p data-hu="nyelv minden oldalon, magyar és angol, felár nélkül" data-en="languages on every site, Hungarian and English, no extra charge">nyelv minden oldalon, magyar és angol, felár nélkül</p>
+      </div>
+      <div class="stat">
+        <p class="num" data-hu="Fix ár" data-en="Fixed price">Fix ár</p>
+        <p data-hu="nincs óradíj és nincs utólagos meglepetés" data-en="no hourly billing and no surprises afterwards">nincs óradíj és nincs utólagos meglepetés</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-hu="Így dolgozom" data-en="How I work">Így dolgozom</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="n">1.</p>
+        <h3 data-hu="Egyeztetés" data-en="We talk">Egyeztetés</h3>
+        <p data-hu="Röviden átbeszéljük, mit csinál a vállalkozása és mit kell az oldalnak tudnia. Írásban adok fix ajánlatot." data-en="We briefly go over what your business does and what the site needs. You get a fixed quote in writing.">Röviden átbeszéljük, mit csinál a vállalkozása és mit kell az oldalnak tudnia. Írásban adok fix ajánlatot.</p>
+      </div>
+      <div class="step">
+        <p class="n">2.</p>
+        <h3 data-hu="Elkészítés" data-en="I build it">Elkészítés</h3>
+        <p data-hu="Elkészítem az oldalt a szolgáltatásaival, véleményeivel és űrlapjával. Megnézheti, mielőtt élesbe megy." data-en="I build the site with your services, reviews and form. You see it before it goes live.">Elkészítem az oldalt a szolgáltatásaival, véleményeivel és űrlapjával. Megnézheti, mielőtt élesbe megy.</p>
+      </div>
+      <div class="step">
+        <p class="n">3.</p>
+        <h3 data-hu="Élesítés" data-en="Go live">Élesítés</h3>
+        <p data-hu="Az oldal a saját .hu domainjén indul, az Ön nevére regisztrálva. Innentől az Öné, én pedig üzemeltetem, ha kéri." data-en="The site launches on your own .hu domain, registered in your name. From then on it is yours, and I keep it running if you want.">Az oldal a saját .hu domainjén indul, az Ön nevére regisztrálva. Innentől az Öné, én pedig üzemeltetem, ha kéri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kapcsolat" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2 data-hu="Beszéljünk a vállalkozása oldaláról" data-en="Let us talk about your website">Beszéljünk a vállalkozása oldaláról</h2>
+      <p data-hu="Írjon egy e-mailt pár sorban a vállalkozásáról, és írásban küldök fix ajánlatot. Budapest, személyes egyeztetés is megoldható." data-en="Send me a few lines about your business by email and I will reply with a fixed quote in writing. Based in Budapest, happy to meet in person.">Írjon egy e-mailt pár sorban a vállalkozásáról, és írásban küldök fix ajánlatot. Budapest, személyes egyeztetés is megoldható.</p>
+      <a class="cta" href="mailto:kincses.benjamin2007@gmail.com?subject=Weboldal%20%C3%A9rdekl%C5%91d%C3%A9s">kincses.benjamin2007@gmail.com</a>
+      <p style="margin-top:22px">
+        <a href="https://github.com/benjaminkincses" target="_blank" rel="noopener">github.com/benjaminkincses</a>
+        <span data-hu=", nyílt forráskódú munkáim és biztonsági kutatásaim" data-en=", my open source work and security research">, nyílt forráskódú munkáim és biztonsági kutatásaim</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kincses Benjamin, Budapest</span>
+    <span data-hu="Weboldal készítés, biztonsági audit, egyedi fejlesztés" data-en="Websites, security audits, custom development">Weboldal készítés, biztonsági audit, egyedi fejlesztés</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var lang = 'hu';
+    var btn = document.getElementById('langToggle');
+    btn.addEventListener('click', function(){
+      lang = (lang === 'hu') ? 'en' : 'hu';
+      document.documentElement.lang = lang;
+      btn.textContent = (lang === 'hu') ? 'EN' : 'HU';
+      document.querySelectorAll('[data-hu]').forEach(function(el){
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
